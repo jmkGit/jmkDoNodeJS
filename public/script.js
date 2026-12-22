@@ -1,4 +1,14 @@
+//counts how many times the Generate button was clicked since the page loaded
+var generateClicks = 0;
+
+function countGenerateClick(){
+    generateClicks++;
+    var times = generateClicks === 1 ? "time" : "times";
+    $("#clickCount").text("You clicked " + generateClicks + " " + times + " on this button.");
+}
+
 $("#generate").click(function(){
+    countGenerateClick();
     var lorem=$("#lorem");
     lorem.html("");  //will clean the div
     var quantity=$("#quantity")[0].valueAsNumber;  //
