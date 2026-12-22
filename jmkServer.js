@@ -12,7 +12,7 @@ app.use(express.static("public"))
 //define the first route
 //Any URL requests to the root URL will be responded to with a simple HTML message
 app.get("/", function(req,res){
-    res.send("<h1>Hello Wolrd!</h1>")
+    res.send("<h1>Hello World!</h1>")
 })
 
 //start the server listening for requests
