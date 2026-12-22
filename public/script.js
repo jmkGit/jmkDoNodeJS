@@ -4,9 +4,9 @@ $("#generate").click(function(){
     var quantity=$("#quantity")[0].valueAsNumber;  //
     var data= ["Lorem ipsum", "quia dolor sit", "amet", "consectetur", "mia", "Non", "eram nescius", "Brute", "cum", "quae summis ingeniis", "exquisitaque doctrina philosophi", "Graeco sermone tractavissent"];
     
-    //looping to generate data
+    //looping to generate data; start over at the first phrase when the list runs out
     for (var i=0; i<quantity; i++){
-        lorem.append("<p>"+ data[i]+"</p>");
+        lorem.append("<p>"+ data[i % data.length]+"</p>");
     }
 });
 
