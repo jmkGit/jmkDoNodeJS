@@ -1,6 +1,6 @@
 # jmkDoNodeJS
 
-A small Lorem Ipsum generator served by a Node.js / Express app, set up for deployment on Heroku.
+A small Lorem Ipsum generator served by a Node.js / Express app, deployed on Render.
 
 Pick how many paragraphs you want (1–20), click **Generate**, then **Copy** to put the text on your clipboard.
 
@@ -11,7 +11,7 @@ jmkServer.js        Express server: serves the files in public/
 public/index.html   The generator page (served at /)
 public/script.js    Generate and Copy button logic (jQuery)
 public/styles.css   Page styles
-Procfile            Tells Heroku how to start the app
+Procfile            Start command for Heroku (Render uses npm start)
 package.json        Dependencies (Express 5) and the start script
 ```
 
@@ -29,16 +29,24 @@ npm start
 
 Then open http://localhost:3000. Set the `PORT` environment variable to use a different port.
 
-## Deploy to Heroku
+## Deployment (Render)
 
-The `Procfile` starts the app with `node jmkServer.js`, and the server listens on the port Heroku provides in `PORT`.
+The app is deployed on [Render](https://render.com) as a Web Service connected to this GitHub repository:
 
-With the Heroku CLI:
+- **Build command:** `npm install`
+- **Start command:** `npm start`
+- **Instance type:** Free
+
+Every push to `master` redeploys the app automatically. The server listens on the port Render provides in `PORT`.
+
+On the free plan the app sleeps when idle, so the first request after a while can take about 30 seconds.
+
+### Heroku (alternative)
+
+The `Procfile` (`web: node jmkServer.js`) is kept so the app can also run on Heroku:
 
 ```sh
 heroku login
 heroku create            # or: heroku git:remote -a <your-app-name>
 git push heroku master
 ```
-
-Alternatively, connect the Heroku app to this GitHub repository from the app's **Deploy** tab and deploy the `master` branch from there.
